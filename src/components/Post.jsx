@@ -1,6 +1,6 @@
 import Actions from "./Actions";
 
-function Post({author, title, text, id, onDelete}) {
+function Post({author, title, text, onDelete, id}) {
     return (
         <article className="post">
             <h2>{title}</h2>
@@ -11,8 +11,8 @@ function Post({author, title, text, id, onDelete}) {
 
             {onDelete && (
             <button className="delete-button"
-                onClick={() => onDelete(id)}>
-                    Удалить
+            onClick={() => onDelete(id)}>
+                Удалить
             </button>
             )}
         </article>
