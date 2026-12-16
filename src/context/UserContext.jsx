@@ -1,59 +1,41 @@
-import {
-    createContext,
-    useContext,
-    useEffect,
-    useState
-} from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const UserContext = createContext(null);
+const DEFAULT_USER = {
+  id: "current-user",
+  userName: "Ксения",
+  handle: "ksenia.dev",
+  bio: "Учусь создавать цифровые продукты и делюсь тем, что вдохновляет.",
+  avatar: "",
+};
 
 export function UserProvider({ children }) {
-    const [userName, setUserName] = useState(() => {
-        return localStorage.getItem("userName") || "Виктор";
-    });
-
-    const [avatar, setAvatar] = useState(() => {
-        return localStorage.getItem("avatar") || "";
-    });
-
-    useEffect(() => {
-        localStorage.setItem("userName", userName);
-    }, [userName]);
-
-    useEffect(() => {
-        try {
-            if (avatar) {
-                localStorage.setItem("avatar", avatar);
-            } else {
-                localStorage.removeItem("avatar");
-            }
-        } catch (error) {
-            console.error("Не удалось сохранить аватарку:", error);
-        }
-    }, [avatar]);
-
-    return (
-        <UserContext.Provider
-            value={{
-                userName,
-                setUserName,
-                avatar,
-                setAvatar
-            }}
-        >
-            {children}
-        </UserContext.Provider>
-    );
-}
-
-export function useUser() {
-    const context = useContext(UserContext);
-
-    if (context === null) {
-        throw new Error(
-            "useUser должен использоваться внутри UserProvider"
-        );
+  const [user, setUser] = useState(() => {
+    try {
+      return {
+        ...DEFAULT_USER,
+        ...JSON.parse(localStorage.getItem("social-user") || "{}"),
+        id: "current-user",
+      };
+    } catch {
+      return DEFAULT_USER;
     }
-
-    return context;
+  });
+  useEffect(
+    () => localStorage.setItem("social-user", JSON.stringify(user)),
+    [user],
+  );
+  const updateUser = (patch) =>
+    setUser((current) => ({ ...current, ...patch }));
+  return (
+    <UserContext.Provider value={{ ...user, user, updateUser, setUser }}>
+      {children}
+    </UserContext.Provider>
+  );
+}
+export function useUser() {
+  const value = useContext(UserContext);
+  if (!value)
+    throw new Error("useUser должен использоваться внутри UserProvider");
+  return value;
 }

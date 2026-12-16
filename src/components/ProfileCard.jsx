@@ -1,37 +1,40 @@
-// import { useState } from "react";
-// import Post from "./Post";
-// import avatar from "../assets/r.png"
-// import { useUser } from "../context/UserContext";
-import useUserProfile from "../hooks/useUserProfile";
-
-function ProfileCard() {
-
-  const { userName, avatar } = useUserProfile();
+import { useUser } from "../context/UserContext.jsx";
+export default function ProfileCard({ postCount = 0, repostCount = 0 }) {
+  const { userName, handle, bio, avatar } = useUser();
   return (
-    <section className="profile-card">
-      <div className="profile">
-        <div className="avatar">
+    <section className="profile-hero">
+      <div className="profile-cover">
+        <span>MAKE SPACE FOR IDEAS.</span>
+        <div className="cover-orbit orbit-one" />
+        <div className="cover-orbit orbit-two" />
+      </div>
+      <div className="profile-hero-body">
+        <div className="avatar profile-avatar">
           {avatar ? (
-                    <img
-                        src={avatar}
-                        alt="Аватар пользователя"
-                        className="profile-avatar"
-                    />
-                ) : (
-                    <div className="avatar-placeholder">
-                      {/* V */}
-                        {userName.charAt(0).toUpperCase() || "?"}
-                    </div>
-                )}
+            <img src={avatar} alt="" />
+          ) : (
+            userName.slice(0, 1).toUpperCase()
+          )}
         </div>
-        <div className="profile-info">
-          <h2>{userName}</h2>
-          <p>@nickname</p>
+        <div className="profile-heading">
+          <div>
+            <h1>{userName}</h1>
+            <p>@{handle || "your.handle"}</p>
+          </div>
+          <span className="profile-note">
+            Здесь начинается ваше пространство.
+          </span>
         </div>
-        <p className="profile-description">айти препод в колледже TOP</p>
+        <p className="profile-bio">{bio}</p>
+        <div className="profile-stats">
+          <span>
+            <b>{postCount}</b> публикаций
+          </span>
+          <span>
+            <b>{repostCount}</b> репостов
+          </span>
+        </div>
       </div>
     </section>
   );
 }
-
-export default ProfileCard;

@@ -2,32 +2,26 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext(null);
 
-export function ThemeProvider({children}) {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("theme") || "light";
-  });
-
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("social-theme") || "light",
+  );
   useEffect(() => {
-    localStorage.setItem("theme", theme);
+    localStorage.setItem("social-theme", theme);
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
-
-  function toggleTheme() {
-    setTheme((currentTheme) =>
-        currentTheme === "light" ? "dark" : "light"
-    );
-  }
-
+  const toggleTheme = () =>
+    setTheme((value) => (value === "light" ? "dark" : "light"));
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-        {children}
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
+      {children}
     </ThemeContext.Provider>
   );
 }
 
 export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (context === null) {
-    throw new Error("useTheme должен использоваться в ThemeProvider");
-  }
-  return context;
+  const value = useContext(ThemeContext);
+  if (!value)
+    throw new Error("useTheme должен использоваться внутри ThemeProvider");
+  return value;
 }

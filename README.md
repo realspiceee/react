@@ -1,16 +1,46 @@
-# React + Vite
+# SOCIAL. — социальная сеть
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебное React-приложение на Vite. В проекте реализованы лента публикаций, поиск, фильтрация по темам, профили, создание и редактирование собственных публикаций, реакции, репосты, комментарии и закладки.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Установите Node.js (рекомендуется актуальная LTS-версия).
+2. Распакуйте архив и откройте папку `social-project` в VS Code.
+3. Откройте терминал в папке проекта и выполните:
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. Перейдите по адресу, который покажет Vite (обычно http://localhost:5173).
 
-## Expanding the ESLint configuration
+## Проверка production-сборки
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build
+npm run preview
+```
+
+## Основные папки
+
+- `src/components` — повторно используемые элементы интерфейса.
+- `src/context` — глобальное состояние пользователя, публикаций и темы.
+- `src/pages` — страницы приложения.
+- `src/App.jsx` — маршрутизация и каркас приложения.
+- `src/App.css`, `src/index.css` — визуальная система и базовые стили.
+
+## Функциональность
+
+- Подготовленная лента с авторами и публикациями.
+- Поиск по заголовку, тексту, автору и теме.
+- Фильтры по темам, собственным публикациям и репостам.
+- Лайк, репост и закладка работают как переключатели: повторное нажатие отменяет действие.
+- Комментарии сохраняются; удалить можно только собственный комментарий.
+- Редактировать и удалять можно только публикации текущего пользователя.
+- Светлая и тёмная темы.
+- Профиль, загрузка аватара, настройки, погода и курсы валют.
+
+## Важно
+
+Это клиентская демонстрационная версия. Данные сохраняются в `localStorage` текущего браузера. Проверка авторства ограничена клиентским приложением и не заменяет серверную авторизацию; для реального многопользовательского сервиса потребуются backend, база данных и серверная проверка прав.

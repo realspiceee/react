@@ -1,11 +1,4 @@
-import Weather from "../components/Weather";
-
-function WeatherPage() {
-  return (
-    <>
-      <Weather />
-    </>
-  );
+import Weather from "../components/Weather.jsx";
+export default function WeatherPage() {
+  return <Weather />;
 }
-
-export default WeatherPage;
